@@ -1,3 +1,5 @@
+import /init.recovery.common.rc
+
 on early-init
     # Загружаем модули ядра (дисплей, тачскрин, USB, флеш-память)
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /lib/modules
