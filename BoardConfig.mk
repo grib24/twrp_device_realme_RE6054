@@ -135,5 +135,6 @@ TW_NO_FLASH_CURRENT_TWRP := true
 TW_DEVICE_VERSION := realme_RE6054
 TW_INTERNAL_STORAGE_PATH := /data/media/0
 TW_NO_SCREEN_BLANK := true
-TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
+TW_BRIGHTNESS_PATH := "/sys/devices/platform/soc/soc:ap-ahb/31100000.dsi/31100000.dsi.0/display/panel0/sprd_backlight/brightness"
 TW_MAX_BRIGHTNESS := 4095
+TW_DRM_LEGACY_MODESET := true
