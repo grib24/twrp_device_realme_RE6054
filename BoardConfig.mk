@@ -134,5 +134,5 @@ TW_SUPPORT_SC27XX_INPUT_HAPTICS := true
 TW_NO_FLASH_CURRENT_TWRP := true
 TW_DEVICE_VERSION := realme_RE6054
 TW_INTERNAL_STORAGE_PATH := /data/media/0
-TW_DRM_LEGACY_MODESET := true
-TW_NO_FASTBOOT_BOOT := true
+TW_NO_SCREEN_BLANK := true
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
