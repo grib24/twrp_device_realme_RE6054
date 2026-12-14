@@ -136,3 +136,4 @@ TW_DEVICE_VERSION := realme_RE6054
 TW_INTERNAL_STORAGE_PATH := /data/media/0
 TW_NO_SCREEN_BLANK := true
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
+TW_MAX_BRIGHTNESS := 4095
