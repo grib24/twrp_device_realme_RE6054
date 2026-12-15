@@ -49,7 +49,7 @@ on property:twrp.decrypt.done=true
     stop vendor.keymint-unisoc-2.0
     stop vendor.gatekeeper-1-0
 
-service bootlog /system/bin/sh -c "dmesg -w > /dev/block/by-name/cache"
+service bootlog /system/bin/sh -c "dmesg -w > /dev/block/by-name/blackbox"
     class core
     user root
     group root
@@ -87,3 +87,7 @@ service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
     group root
     disabled
     seclabel u:r:recovery:s0
+
+on boot
+    setprop sys.usb.controller 64900000.usb
+    setprop sys.usb.config adb,vser,gser

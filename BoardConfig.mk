@@ -139,3 +139,9 @@ TW_BRIGHTNESS_PATH := "/sys/devices/platform/soc/soc:ap-ahb/31100000.dsi/3110000
 TW_MAX_BRIGHTNESS := 4095
 TW_DRM_LEGACY_MODESET := true
 TW_USE_DRM_GRAPHICS := true
+
+# Prebuilt DTB for vendor_boot v4
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb/dtb.img
+
+# Enable DRM graphics with legacy modeset for sprd-drm
+TW_USE_DRM_GRAPHICS := true
