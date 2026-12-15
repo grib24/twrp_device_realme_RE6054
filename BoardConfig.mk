@@ -141,6 +141,5 @@ TW_DRM_LEGACY_MODESET := true
 TW_USE_DRM_GRAPHICS := true
 
 # Prebuilt DTB for vendor_boot v4
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb/dtb.img
 
 # Enable DRM graphics with legacy modeset for sprd-drm

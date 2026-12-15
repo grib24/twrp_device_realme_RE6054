@@ -8,6 +8,7 @@ SPRD_VENDOR_RAMDISK_FILES := \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,vendor_ramdisk)
 
 PRODUCT_COPY_FILES += $(SPRD_VENDOR_RAMDISK_FILES)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/prebuilt/dtb/dtb.img:$(PRODUCT_OUT)/dtb.img
 SPRD_VENDOR_RAMDISK_FILES :=
 
 PRODUCT_PACKAGES += \
