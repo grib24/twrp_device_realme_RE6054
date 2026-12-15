@@ -138,3 +138,4 @@ TW_NO_SCREEN_BLANK := true
 TW_BRIGHTNESS_PATH := "/sys/devices/platform/soc/soc:ap-ahb/31100000.dsi/31100000.dsi.0/display/panel0/sprd_backlight/brightness"
 TW_MAX_BRIGHTNESS := 4095
 TW_DRM_LEGACY_MODESET := true
+TW_USE_DRM_GRAPHICS := true
