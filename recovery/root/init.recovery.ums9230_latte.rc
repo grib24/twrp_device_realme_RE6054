@@ -1,8 +1,5 @@
 import /init.recovery.common.rc
 
-on early-init
-    # Загружаем модули ядра (дисплей, тачскрин, USB, флеш-память)
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /lib/modules
 
 on init
     setprop crypto.ready 1
@@ -90,4 +87,3 @@ service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
 
 on boot
     setprop sys.usb.controller 64900000.usb
-    setprop sys.usb.config adb,vser,gser
