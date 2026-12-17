@@ -13,6 +13,13 @@ SPRD_VENDOR_RAMDISK_FILES :=
 
 PRODUCT_PACKAGES += \
     android.system.keystore2-V4-ndk \
+    android.system.keystore2-V4-ndk.recovery \
+    android.hardware.security.keymint-V3-ndk \
+    android.hardware.security.keymint-V3-ndk.recovery \
+    android.hardware.security.rkp-V3-ndk \
+    android.system.suspend-V1-ndk \
+    android.security.aaid_aidl-cpp \
+    android.hardware.confirmationui-V1-ndk \
     android.hardware.common-V2-ndk \
     libhidlmemory \
     check_f2fs \
