@@ -17,9 +17,3 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 BUILD_FINGERPRINT := realme/RMX3930/RE6054:16/BP2A.250605.031.A3/U.R4T2.1783691494:user/release-keys
 
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)/prebuilt
-
-\
-    android.system.keystore2-V1-ndk_platform \
-    android.security.authorization-ndk_platform \
-    android.security.maintenance-ndk_platform \
-    android.hardware.security.keymint-V1-ndk_platform
