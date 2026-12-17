@@ -142,3 +142,11 @@ TW_USE_DRM_GRAPHICS := true
 # Prebuilt DTB for vendor_boot v4
 
 # Enable DRM graphics with legacy modeset for sprd-drm
+
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    android.system.keystore2-V4-ndk.so \
+    android.hardware.security.keymint-V3-ndk.so \
+    android.hardware.security.rkp-V3-ndk.so \
+    android.system.suspend-V1-ndk.so \
+    android.security.aaid_aidl-cpp.so \
+    android.hardware.confirmationui-V1-ndk.so
