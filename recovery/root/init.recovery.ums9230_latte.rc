@@ -86,4 +86,4 @@ service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
     seclabel u:r:recovery:s0
 
 on boot
-    setprop sys.usb.controller 64900000.usb
+    setprop sys.usb.controller musb-hdrc.1.auto
