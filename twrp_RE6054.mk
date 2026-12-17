@@ -18,8 +18,7 @@ BUILD_FINGERPRINT := realme/RMX3930/RE6054:16/BP2A.250605.031.A3/U.R4T2.17836914
 
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)/prebuilt
 
-PRODUCT_PACKAGES += \
-    android.security.apc-ndk_platform \
+\
     android.system.keystore2-V1-ndk_platform \
     android.security.authorization-ndk_platform \
     android.security.maintenance-ndk_platform \

@@ -13,9 +13,7 @@ SPRD_VENDOR_RAMDISK_FILES :=
 
 PRODUCT_PACKAGES += \
     android.system.keystore2-V4-ndk \
-    android.hardware.common-V2-ndk.vendor \
     android.hardware.common-V2-ndk \
-    libhidlmemory.vendor \
     libhidlmemory \
     check_f2fs \
     dump.erofs \
