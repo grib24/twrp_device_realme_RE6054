@@ -21,6 +21,10 @@ on post-fs
     start vendor.keymint-unisoc-2.0
     start vendor.gatekeeper-1-0
 
+on post-fs-data
+    mkdir /metadata/vold/metadata_encryption/default 0700 root root
+    symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
+
 on property:crypto.ready=1
     start vendor.rpmbsvr
     start vendor.sprd.hardware.trusty-service
