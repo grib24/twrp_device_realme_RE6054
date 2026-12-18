@@ -31,8 +31,8 @@ on property:crypto.ready=1
 
 on property:hwservicemanager.ready=true
     start vendor.rpmbsvr
-    start vendor.sprd.hardware.trusty-service
-    start vendor.keymint-unisoc-2.0
+    restart vendor.sprd.hardware.trusty-service
+    restart vendor.keymint-unisoc-2.0
     start vendor.gatekeeper-1-0
 
 on property:ro.crypto.state=unsupported
