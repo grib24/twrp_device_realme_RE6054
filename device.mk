@@ -37,9 +37,9 @@ PRODUCT_HOST_PACKAGES += \
     mkfs.erofs
 
 PRODUCT_COPY_FILES += \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.keystore2-V4-ndk.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.system.keystore2-V4-ndk.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.keymint-V3-ndk.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.hardware.security.keymint-V3-ndk.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.rkp-V3-ndk.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.hardware.security.rkp-V3-ndk.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.suspend-V1-ndk.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.system.suspend-V1-ndk.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.security.aaid_aidl-cpp.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.security.aaid_aidl-cpp.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.confirmationui-V1-ndk.so:$(TARGET_RECOVERY_ROOT_OUT)/system/lib64/android.hardware.confirmationui-V1-ndk.so
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.keystore2-V4-ndk.so:recovery/root/system/lib64/android.system.keystore2-V4-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.keymint-V3-ndk.so:recovery/root/system/lib64/android.hardware.security.keymint-V3-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.rkp-V3-ndk.so:recovery/root/system/lib64/android.hardware.security.rkp-V3-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.suspend-V1-ndk.so:recovery/root/system/lib64/android.system.suspend-V1-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.security.aaid_aidl-cpp.so:recovery/root/system/lib64/android.security.aaid_aidl-cpp.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.confirmationui-V1-ndk.so:recovery/root/system/lib64/android.hardware.confirmationui-V1-ndk.so
