@@ -1,7 +1,13 @@
 import /init.recovery.common.rc
 
 
+on early-init
+    setenforce 0
+    mkdir /system/bin/bootstrap 0755 root root
+    symlink /system/bin/linker64 /system/bin/bootstrap/linker64
+
 on init
+    setenforce 0
     setprop crypto.ready 1
     # Запись лога ядра на раздел cache для диагностики (если вдруг будет черный экран)
     start bootlog
