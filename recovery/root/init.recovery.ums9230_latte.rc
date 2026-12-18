@@ -10,8 +10,6 @@ on init
     write /sys/fs/selinux/enforce 0
     setprop crypto.ready 1
     setprop keymaster_ver 5
-    # Запись лога ядра на раздел cache для диагностики (если вдруг будет черный экран)
-    start bootlog
 
 on fs
     wait /dev/block/by-name/metadata
@@ -52,14 +50,6 @@ on property:twrp.decrypt.done=true
     stop vendor.sprd.hardware.trusty-service
     stop vendor.keymint-unisoc-2.0
     stop vendor.gatekeeper-1-0
-
-service bootlog /system/bin/sh -c "dmesg -w > /dev/block/by-name/blackbox"
-    class core
-    user root
-    group root
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0
 
 service vendor.rpmbsvr /vendor/bin/rpmbserver -r /dev/mmcblk0rpmb
     user root
