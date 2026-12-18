@@ -31,7 +31,8 @@ PRODUCT_PACKAGES += \
     snapuserd \
     android.hardware.fastboot@1.0-impl-mock \
     android.hardware.fastboot@1.0-impl-mock.recovery \
-    fastbootd
+    fastbootd \
+    hwservicemanager
 
 PRODUCT_HOST_PACKAGES += \
     mkfs.erofs
