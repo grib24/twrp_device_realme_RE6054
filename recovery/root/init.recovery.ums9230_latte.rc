@@ -5,6 +5,11 @@ on early-init
     write /sys/fs/selinux/enforce 0
     mkdir /system/bin/bootstrap 0755 root root
     symlink /system/bin/linker64 /system/bin/bootstrap/linker64
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_codename 16
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_preview_display 16
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.security_patch 2026-11-01
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.vendor.build.security_patch 2026-11-01
 
 on init
     write /sys/fs/selinux/enforce 0
