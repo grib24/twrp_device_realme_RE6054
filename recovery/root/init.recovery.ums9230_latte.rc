@@ -4,6 +4,7 @@ on early-init
     write /sys/fs/selinux/enforce 0
     rm /etc/additional.fstab
     rm /system/etc/additional.fstab
+    mkdir /etc/additional.fstab 0755 root root
     chmod 0755 /a16_crypto
     chmod 0755 /a16_crypto/bin
     chmod 0755 /a16_crypto/bin/servicemanager
