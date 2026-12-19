@@ -4,7 +4,7 @@ on early-init
     write /sys/fs/selinux/enforce 0
     rm /etc/additional.fstab
     rm /system/etc/additional.fstab
-    mkdir /etc/additional.fstab 0755 root root
+    symlink /proc/nonexistent /etc/additional.fstab
     chmod 0755 /a16_crypto
     chmod 0755 /a16_crypto/bin
     chmod 0755 /a16_crypto/bin/servicemanager
@@ -56,6 +56,10 @@ on property:twrp.decrypt.done=true
     stop vendor.sprd.hardware.trusty-service
     stop vendor.keymint-unisoc-2.0
     stop vendor.gatekeeper-1-0
+
+on property:twrp.boot=1
+    setprop sys.usb.config none
+    setprop sys.usb.config adb
 
 service a16.servicemanager /a16_crypto/bin/servicemanager
     user root
