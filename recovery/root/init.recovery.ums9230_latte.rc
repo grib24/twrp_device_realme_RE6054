@@ -29,6 +29,8 @@ on post-fs
 on post-fs-data
     mkdir /metadata/vold/metadata_encryption/default 0700 root root
     symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
+    mkdir /metadata/vold/metadata_encryption/zoned 0700 root root
+    symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/zoned/key
 
 on property:crypto.ready=1
     start vendor.rpmbsvr
