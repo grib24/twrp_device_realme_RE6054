@@ -9,8 +9,8 @@ RE6054_OVERLAY_STAMP := $(PRODUCT_OUT)/.re6054_a16_crypto_overlay.stamp
 
 $(RE6054_OVERLAY_STAMP): $(wildcard $(RE6054_PREBUILT_A16_DIR)/*/*/*)
 	@echo "Applying isolated /a16_crypto overlay for RE6054..."
-	@for root in $(TARGET_RECOVERY_ROOT_OUT) $(TARGET_VENDOR_RAMDISK_OUT); do \
-		rm -f $$root/system/etc/additional.fstab; \
+	@for root in $(TARGET_RAMDISK_OUT) $(TARGET_RECOVERY_ROOT_OUT) $(TARGET_VENDOR_RAMDISK_OUT); do \
+		rm -f $$root/system/etc/additional.fstab $$root/etc/additional.fstab $$root/system/etc/twrp.fstab; \
 		rm -rf $$root/a16_crypto; \
 		mkdir -p $$root/a16_crypto/bin $$root/a16_crypto/lib64; \
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/system/bin/* $$root/a16_crypto/bin/; \

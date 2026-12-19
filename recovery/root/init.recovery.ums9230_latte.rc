@@ -2,6 +2,12 @@ import /init.recovery.common.rc
 
 on early-init
     write /sys/fs/selinux/enforce 0
+    rm /etc/additional.fstab
+    rm /system/etc/additional.fstab
+    chmod 0755 /a16_crypto
+    chmod 0755 /a16_crypto/bin
+    chmod 0755 /a16_crypto/bin/servicemanager
+    chmod 0755 /a16_crypto/bin/keystore2
     mkdir /system/bin/bootstrap 0755 root root
     symlink /system/bin/linker64 /system/bin/bootstrap/linker64
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
