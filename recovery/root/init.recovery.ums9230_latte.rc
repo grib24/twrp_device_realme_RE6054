@@ -2,9 +2,6 @@ import /init.recovery.common.rc
 
 on early-init
     write /sys/fs/selinux/enforce 0
-    rm /etc/additional.fstab
-    rm /system/etc/additional.fstab
-    symlink /proc/nonexistent /etc/additional.fstab
     chmod 0755 /a16_crypto
     chmod 0755 /a16_crypto/bin
     chmod 0755 /a16_crypto/bin/servicemanager
@@ -19,11 +16,13 @@ on early-init
 
 on init
     write /sys/fs/selinux/enforce 0
-    setprop crypto.ready 1
     setprop keymaster_ver 5
 
 on fs
     wait /dev/block/by-name/metadata
+    mount f2fs /dev/block/by-name/metadata /metadata nodev,noatime,nosuid
+    mkdir /metadata/vold/metadata_encryption/default 0700 root root
+    symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
     start boot-hal-1-2
 
 on post-fs
@@ -31,28 +30,18 @@ on post-fs
     stop keystore2
     mount none /a16_crypto/lib64/libvintf.so /system/lib64/libvintf.so bind
     start a16.servicemanager
-    start vendor.rpmbsvr
-    start vendor.sprd.hardware.trusty-service
-    start vendor.keymint-unisoc-2.0
-    start vendor.gatekeeper-1-0
-    start a16.keystore2
+    start hwservicemanager
 
 on post-fs-data
-    mkdir /metadata/vold/metadata_encryption/default 0700 root root
-    symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
-
-on property:crypto.ready=1
-    stop servicemanager
-    stop keystore2
-    start a16.servicemanager
-    start vendor.rpmbsvr
+    mkdir /data/misc 01771 system misc
+    mkdir /data/misc/keystore 0700 root root
     start vendor.sprd.hardware.trusty-service
     start vendor.keymint-unisoc-2.0
     start vendor.gatekeeper-1-0
     start a16.keystore2
+    setprop crypto.ready 1
 
 on property:twrp.decrypt.done=true
-    stop vendor.rpmbsvr
     stop vendor.sprd.hardware.trusty-service
     stop vendor.keymint-unisoc-2.0
     stop vendor.gatekeeper-1-0
@@ -64,43 +53,35 @@ on property:twrp.boot=1
 service a16.servicemanager /a16_crypto/bin/servicemanager
     user root
     group root
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/system/lib64
+    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
 service a16.keystore2 /a16_crypto/bin/keystore2 /data/misc/keystore
     user root
     group root
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/system/lib64
-    disabled
-    seclabel u:r:recovery:s0
-
-service vendor.rpmbsvr /vendor/bin/rpmbserver -r /dev/mmcblk0rpmb
-    user root
-    group root
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
-    socket rpmbserver stream 0666 system system
+    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
 service vendor.sprd.hardware.trusty-service /vendor/bin/hw/vendor.sprd.hardware.trusty-service
     user root
-    group root
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
 service vendor.keymint-unisoc-2.0 /vendor/bin/hw/android.hardware.security.keymint@2.0-unisoc.service.trusty
     user root
-    group root drmrpc
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    group root system drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 
 service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.trusty
     user root
-    group root
-    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0
 

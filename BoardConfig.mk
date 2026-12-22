@@ -153,3 +153,14 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
 
 RECOVERY_BINARY_SOURCE_FILES += \
     $(TARGET_OUT_SYSTEM_EXT_EXECUTABLES)/hwservicemanager
+
+# Dynamic Partitions (exact values from super.img lpdump)
+BOARD_SUPER_PARTITION_SIZE := 7969177600
+BOARD_SUPER_PARTITION_GROUPS := group_unisoc
+BOARD_GROUP_UNISOC_SIZE := 7964983296
+BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext vendor product odm vendor_dlkm system_dlkm
+
+# FBE v2 & Metadata Crypto flags
+TW_USE_FSCRYPT_POLICY := 2
+TW_PREPARE_DATA_MEDIA_EARLY := true
+TW_NO_EXFAT_FUSE := true
