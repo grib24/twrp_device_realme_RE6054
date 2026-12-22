@@ -164,3 +164,4 @@ BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext vendor product odm vendor
 TW_USE_FSCRYPT_POLICY := 2
 TW_PREPARE_DATA_MEDIA_EARLY := true
 TW_NO_EXFAT_FUSE := true
+TW_SKIP_ADDITIONAL_FSTAB := true

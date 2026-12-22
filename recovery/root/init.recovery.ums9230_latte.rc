@@ -2,8 +2,6 @@ import /init.recovery.common.rc
 
 on early-init
     write /sys/fs/selinux/enforce 0
-    rmdir /etc/additional.fstab
-    rmdir /system/etc/additional.fstab
     chmod 0755 /a16_crypto
     chmod 0755 /a16_crypto/bin
     chmod 0755 /a16_crypto/bin/servicemanager
@@ -18,8 +16,6 @@ on early-init
 
 on init
     write /sys/fs/selinux/enforce 0
-    rmdir /etc/additional.fstab
-    rmdir /system/etc/additional.fstab
     setprop keymaster_ver 5
     setprop ro.vendor.tee.gpapi.support true
 
