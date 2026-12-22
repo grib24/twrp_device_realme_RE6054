@@ -2,6 +2,8 @@ import /init.recovery.common.rc
 
 on early-init
     write /sys/fs/selinux/enforce 0
+    rmdir /etc/additional.fstab
+    rmdir /system/etc/additional.fstab
     chmod 0755 /a16_crypto
     chmod 0755 /a16_crypto/bin
     chmod 0755 /a16_crypto/bin/servicemanager
@@ -16,7 +18,10 @@ on early-init
 
 on init
     write /sys/fs/selinux/enforce 0
+    rmdir /etc/additional.fstab
+    rmdir /system/etc/additional.fstab
     setprop keymaster_ver 5
+    setprop ro.vendor.tee.gpapi.support true
 
 on fs
     wait /dev/block/by-name/metadata
@@ -31,10 +36,18 @@ on post-fs
     mount none /a16_crypto/lib64/libvintf.so /system/lib64/libvintf.so bind
     start a16.servicemanager
     start hwservicemanager
+    start vendor.tsupplicant
+    start vendor.tee_rpc
 
 on post-fs-data
     mkdir /data/misc 01771 system misc
     mkdir /data/misc/keystore 0700 root root
+    mkdir /data/vendor 0751 root root
+    mkdir /data/vendor/sprd_ss 0770 system system
+    mkdir /data/vendor/sprd_tee_ss 0770 system system
+    start vendor.rpmbproxy
+    start vendor.nsproxy
+    start vendor.teensproxy
     start vendor.sprd.hardware.trusty-service
     start vendor.keymint-unisoc-2.0
     start vendor.gatekeeper-1-0
@@ -64,6 +77,42 @@ service a16.keystore2 /a16_crypto/bin/keystore2 /data/misc/keystore
     disabled
     seclabel u:r:recovery:s0
 
+service vendor.tsupplicant /vendor/bin/tsupplicant odm/firmware odm/firmware/fingerprint vendor/firmware
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.tee_rpc /vendor/bin/tee_rpc
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.rpmbproxy /vendor/bin/sprdstorageproxyd -f rpmb -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_ss
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.nsproxy /vendor/bin/sprdstorageproxyd -f ns -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_ss
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.teensproxy /vendor/bin/sprdstorageproxyd -f teens -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_tee_ss
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
 service vendor.sprd.hardware.trusty-service /vendor/bin/hw/vendor.sprd.hardware.trusty-service
     user root
     group root system
@@ -88,6 +137,6 @@ service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-ser
 service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
     user root
     group root
-    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0
