@@ -1,10 +1,38 @@
-# Physical partitions
-/boot           emmc    /dev/block/by-name/boot         flags=display="Boot";slotselect;backup=1;flashimg=1
-/vendor_boot    emmc    /dev/block/by-name/vendor_boot  flags=display="Vendor Boot";slotselect;backup=1;flashimg=1
-/dtbo           emmc    /dev/block/by-name/dtbo         flags=display="DTBO";slotselect;backup=1;flashimg=1
-/persist        emmc    /dev/block/by-name/persist      flags=display="Persist";backup=1
-/vbmeta         emmc    /dev/block/by-name/vbmeta       flags=display="VBMeta";slotselect;backup=1;flashimg=1
+# Logical dynamic partitions (block-level backup & image flashing)
+/system_image       emmc    /dev/block/mapper/system            flags=display="System Image";logical;slotselect;backup=1;flashimg=1
+/system_ext_image   emmc    /dev/block/mapper/system_ext        flags=display="System Ext Image";logical;slotselect;backup=1;flashimg=1
+/vendor_image       emmc    /dev/block/mapper/vendor            flags=display="Vendor Image";logical;slotselect;backup=1;flashimg=1
+/product_image      emmc    /dev/block/mapper/product           flags=display="Product Image";logical;slotselect;backup=1;flashimg=1
+/odm_image          emmc    /dev/block/mapper/odm               flags=display="ODM Image";logical;slotselect;backup=1;flashimg=1
+/vendor_dlkm_image  emmc    /dev/block/mapper/vendor_dlkm       flags=display="Vendor DLKM Image";logical;slotselect;backup=1;flashimg=1
+/system_dlkm_image  emmc    /dev/block/mapper/system_dlkm       flags=display="System DLKM Image";logical;slotselect;backup=1;flashimg=1
+
+# Physical boot & system image partitions
+/boot               emmc    /dev/block/by-name/boot               flags=display="Boot";slotselect;backup=1;flashimg=1
+/init_boot          emmc    /dev/block/by-name/init_boot          flags=display="Init Boot";slotselect;backup=1;flashimg=1
+/vendor_boot        emmc    /dev/block/by-name/vendor_boot        flags=display="Vendor Boot";slotselect;backup=1;flashimg=1
+/dtbo               emmc    /dev/block/by-name/dtbo               flags=display="DTBO";slotselect;backup=1;flashimg=1
+/super              emmc    /dev/block/by-name/super              flags=display="Super (Full)";backup=1;flashimg=1
+/l_modem            emmc    /dev/block/by-name/l_modem            flags=display="Modem";slotselect;backup=1;flashimg=1
+
+# VBMeta partitions
+/vbmeta             emmc    /dev/block/by-name/vbmeta             flags=display="VBMeta";slotselect;backup=1;flashimg=1
+/vbmeta_system      emmc    /dev/block/by-name/vbmeta_system      flags=display="VBMeta System";slotselect;backup=1;flashimg=1
+/vbmeta_vendor      emmc    /dev/block/by-name/vbmeta_vendor      flags=display="VBMeta Vendor";slotselect;backup=1;flashimg=1
+/vbmeta_product     emmc    /dev/block/by-name/vbmeta_product     flags=display="VBMeta Product";slotselect;backup=1;flashimg=1
+/vbmeta_odm         emmc    /dev/block/by-name/vbmeta_odm         flags=display="VBMeta ODM";slotselect;backup=1;flashimg=1
+/vbmeta_system_ext  emmc    /dev/block/by-name/vbmeta_system_ext  flags=display="VBMeta System Ext";slotselect;backup=1;flashimg=1
+/avbmeta_rs         emmc    /dev/block/by-name/avbmeta_rs         flags=display="AVBMeta RS";slotselect;backup=1;flashimg=1
+
+# Calibration & NV (IMEI / EFS backup)
+/persist            emmc    /dev/block/by-name/persist            flags=display="Persist";backup=1
+/prodnv             emmc    /dev/block/by-name/prodnv             flags=display="ProdNV";backup=1
+/l_fixnv1           emmc    /dev/block/by-name/l_fixnv1           flags=display="FixNV1";slotselect;backup=1
+/l_fixnv2           emmc    /dev/block/by-name/l_fixnv2           flags=display="FixNV2";slotselect;backup=1
+/l_runtimenv1       emmc    /dev/block/by-name/l_runtimenv1       flags=display="RuntimeNV1";backup=1
+/l_runtimenv2       emmc    /dev/block/by-name/l_runtimenv2       flags=display="RuntimeNV2";backup=1
+/calinv             emmc    /dev/block/by-name/calinv             flags=display="CaliNV";backup=1
 
 # Removable storage
-/external_sd    auto    /dev/block/mmcblk1p1    /dev/block/mmcblk1      flags=display="MicroSD";storage;wipeingui;removable
-/usb_otg        auto    /dev/block/sda1         /dev/block/sda          flags=display="USB-OTG";storage;wipeingui;removable
+/external_sd        auto    /dev/block/mmcblk1p1    /dev/block/mmcblk1      flags=display="MicroSD";storage;wipeingui;removable
+/usb_otg            auto    /dev/block/sda1         /dev/block/sda          flags=display="USB-OTG";storage;wipeingui;removable

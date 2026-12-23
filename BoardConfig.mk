@@ -166,10 +166,9 @@ TW_PREPARE_DATA_MEDIA_EARLY := true
 TW_NO_EXFAT_FUSE := true
 TW_SKIP_ADDITIONAL_FSTAB := true
 
-# Notch / cutout status bar offset (ro.recovery.ui.margin_height=45)
-TW_STATUS_INDENT_TOP := 48
-TW_STATUS_INDENT_LEFT := 48
-TW_STATUS_INDENT_RIGHT := 48
+# Notch / cutout status bar offset
+TW_Y_OFFSET := 85
+TW_H_OFFSET := -85
 
 # Use ConfigFS USB instead of legacy android_usb
 TW_EXCLUDE_DEFAULT_USB_INIT := true
