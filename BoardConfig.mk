@@ -168,8 +168,9 @@ TW_SKIP_ADDITIONAL_FSTAB := true
 TW_EXCLUDE_APEX := true
 
 # Notch / cutout status bar offset
-TW_Y_OFFSET := 85
-TW_H_OFFSET := -85
+TW_Y_OFFSET := 42
+TW_H_OFFSET := -42
+TW_BATTERY_SYSFS_PATH := "/sys/class/power_supply/battery"
 
 # Use ConfigFS USB instead of legacy android_usb
 TW_EXCLUDE_DEFAULT_USB_INIT := true

@@ -1,18 +1,8 @@
-# Logical dynamic partitions (block-level backup & image flashing)
-/system_image       emmc    /dev/block/mapper/system            flags=display="System Image";logical;slotselect;backup=1;flashimg=1
-/system_ext_image   emmc    /dev/block/mapper/system_ext        flags=display="System Ext Image";logical;slotselect;backup=1;flashimg=1
-/vendor_image       emmc    /dev/block/mapper/vendor            flags=display="Vendor Image";logical;slotselect;backup=1;flashimg=1
-/product_image      emmc    /dev/block/mapper/product           flags=display="Product Image";logical;slotselect;backup=1;flashimg=1
-/odm_image          emmc    /dev/block/mapper/odm               flags=display="ODM Image";logical;slotselect;backup=1;flashimg=1
-/vendor_dlkm_image  emmc    /dev/block/mapper/vendor_dlkm       flags=display="Vendor DLKM Image";logical;slotselect;backup=1;flashimg=1
-/system_dlkm_image  emmc    /dev/block/mapper/system_dlkm       flags=display="System DLKM Image";logical;slotselect;backup=1;flashimg=1
-
-# Physical boot & system image partitions
+# Physical boot & modem partitions
 /boot               emmc    /dev/block/by-name/boot               flags=display="Boot";slotselect;backup=1;flashimg=1
 /init_boot          emmc    /dev/block/by-name/init_boot          flags=display="Init Boot";slotselect;backup=1;flashimg=1
 /vendor_boot        emmc    /dev/block/by-name/vendor_boot        flags=display="Vendor Boot";slotselect;backup=1;flashimg=1
 /dtbo               emmc    /dev/block/by-name/dtbo               flags=display="DTBO";slotselect;backup=1;flashimg=1
-/super              emmc    /dev/block/by-name/super              flags=display="Super (Full)";backup=1;flashimg=1
 /l_modem            emmc    /dev/block/by-name/l_modem            flags=display="Modem";slotselect;backup=1;flashimg=1
 
 # VBMeta partitions
@@ -25,7 +15,6 @@
 /avbmeta_rs         emmc    /dev/block/by-name/avbmeta_rs         flags=display="AVBMeta RS";slotselect;backup=1;flashimg=1
 
 # Calibration & NV (IMEI / EFS backup)
-/persist            emmc    /dev/block/by-name/persist            flags=display="Persist";backup=1
 /prodnv             emmc    /dev/block/by-name/prodnv             flags=display="ProdNV";backup=1
 /l_fixnv1           emmc    /dev/block/by-name/l_fixnv1           flags=display="FixNV1";slotselect;backup=1
 /l_fixnv2           emmc    /dev/block/by-name/l_fixnv2           flags=display="FixNV2";slotselect;backup=1
