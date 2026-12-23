@@ -7,4 +7,3 @@ persist.sys.usb.config=adb
 persist.sys.support.typeC=true
 persist.sys.usb.menu=miFavor
 ro.vendor.build.security_patch=2026-11-01
-ro.twrp.skip_additional_fstab=true

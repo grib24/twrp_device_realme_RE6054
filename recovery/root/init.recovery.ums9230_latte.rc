@@ -49,6 +49,7 @@ on post-fs-data
     start vendor.gatekeeper-1-0
     start a16.keystore2
     setprop crypto.ready 1
+    mkdir /system/etc/additional.fstab 0000 root root
 
 on property:twrp.decrypt.done=true
     stop vendor.sprd.hardware.trusty-service
