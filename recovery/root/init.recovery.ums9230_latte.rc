@@ -56,6 +56,9 @@ on property:twrp.decrypt.done=true
     stop vendor.gatekeeper-1-0
 
 on boot
+    insmod /lib/modules/phy-sprd-qogirl6.ko
+    insmod /lib/modules/oplus_chg.ko
+    insmod /lib/modules/sc27xx_fuel_gauge.ko
     setprop sys.usb.configfs 1
     setprop sys.usb.controller musb-hdrc.1.auto
     mkdir /system/etc/additional.fstab 0000 root root
