@@ -168,9 +168,10 @@ TW_SKIP_ADDITIONAL_FSTAB := true
 TW_EXCLUDE_APEX := true
 
 # Notch / cutout status bar offset
-TW_Y_OFFSET := 42
-TW_H_OFFSET := -42
+TW_Y_OFFSET := 40
+TW_H_OFFSET := -40
 TW_BATTERY_SYSFS_PATH := "/sys/class/power_supply/battery"
+TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone2/temp"
 
 # Use ConfigFS USB instead of legacy android_usb
 TW_EXCLUDE_DEFAULT_USB_INIT := true
