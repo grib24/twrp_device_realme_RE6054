@@ -49,7 +49,6 @@ on post-fs-data
     start vendor.gatekeeper-1-0
     start a16.keystore2
     setprop crypto.ready 1
-    mkdir /system/etc/additional.fstab 0000 root root
 
 on property:twrp.decrypt.done=true
     stop vendor.sprd.hardware.trusty-service
@@ -59,6 +58,7 @@ on property:twrp.decrypt.done=true
 on boot
     setprop sys.usb.configfs 1
     setprop sys.usb.controller musb-hdrc.1.auto
+    mkdir /system/etc/additional.fstab 0000 root root
 
 on property:twrp.boot=1
     setprop sys.usb.configfs 1
