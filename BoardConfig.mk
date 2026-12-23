@@ -165,6 +165,7 @@ TW_USE_FSCRYPT_POLICY := 2
 TW_PREPARE_DATA_MEDIA_EARLY := true
 TW_NO_EXFAT_FUSE := true
 TW_SKIP_ADDITIONAL_FSTAB := true
+TW_EXCLUDE_APEX := true
 
 # Notch / cutout status bar offset
 TW_Y_OFFSET := 85
