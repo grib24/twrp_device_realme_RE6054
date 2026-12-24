@@ -32,7 +32,6 @@ on post-fs
     stop servicemanager
     stop keystore2
     mount none /a16_crypto/lib64/libvintf.so /system/lib64/libvintf.so bind
-    mount none /a16_crypto/lib64/android.security.authorization-ndk.so /system/lib64/android.security.authorization-ndk.so bind
     start a16.servicemanager
     start hwservicemanager
     start vendor.tsupplicant
@@ -66,6 +65,7 @@ on boot
     setprop sys.usb.config mtp,adb
 
 on property:sys.usb.configfs=1 && property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18D1
     write /config/usb_gadget/g1/idProduct 0x4EE2
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_adb"
