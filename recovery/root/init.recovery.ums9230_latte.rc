@@ -27,6 +27,7 @@ on fs
     mkdir /metadata/vold/metadata_encryption/default 0700 root root
     symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
     start boot-hal-1-2
+    exec u:r:recovery:s0 -- /system/bin/sh /system/bin/sync_spl.sh
 
 on post-fs
     stop servicemanager
