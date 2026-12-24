@@ -7,3 +7,8 @@ persist.sys.usb.config=adb
 persist.sys.support.typeC=true
 persist.sys.usb.menu=miFavor
 ro.vendor.build.security_patch=2026-11-01
+# USB ConfigFS properties required by /system/etc/init/hw/init.rc
+ro.recovery.usb.vid=18D1
+ro.recovery.usb.adb.pid=4EE7
+ro.recovery.usb.mtp.pid=4EE2
+ro.recovery.usb.fastboot.pid=4EE0
