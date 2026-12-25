@@ -57,12 +57,15 @@ on property:twrp.decrypt.done=true
     stop vendor.sprd.hardware.trusty-service
     stop vendor.keymint-unisoc-2.0
     stop vendor.gatekeeper-1-0
-    setprop sys.usb.config mtp,adb
 
 on boot
     setprop sys.usb.configfs 1
     setprop sys.usb.controller musb-hdrc.1.auto
     mkdir /system/etc/additional.fstab 0000 root root
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
     setprop persist.sys.usb.config adb
     setprop sys.usb.config adb
     start adbd

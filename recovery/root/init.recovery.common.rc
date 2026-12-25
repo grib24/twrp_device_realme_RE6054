@@ -204,8 +204,6 @@ on property:sys.usb.configfs=1 && property:sys.usb.config=vser
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
 
-on property:ro.bootmode=factorytest && property:ro.debuggable=0
-    setprop sys.usb.config vser
 
 # for grf
 
