@@ -176,4 +176,3 @@ TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone2/temp"
 # Use ConfigFS USB instead of legacy android_usb
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 
-TW_MTP_DEVICE := "/dev/usb-ffs/mtp/ep0"
