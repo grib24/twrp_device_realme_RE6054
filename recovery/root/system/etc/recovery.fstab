@@ -1,14 +1,38 @@
 # Logical partitions (Super)
-system          /system         erofs   ro                                  wait,logical,slotselect
-system_ext      /system_ext     erofs   ro                                  wait,logical,slotselect
-vendor          /vendor         erofs   ro                                  wait,logical,slotselect
-odm             /odm            erofs   ro                                  wait,logical,slotselect
-product         /product        erofs   ro                                  wait,logical,slotselect
-vendor_dlkm     /vendor_dlkm     erofs   ro                                  wait,logical,slotselect
-system_dlkm     /system_dlkm     erofs   ro                                  wait,logical,slotselect
+system          /system_root    erofs   ro                                  wait,logical,slotselect,flags=display="System";backup=1;flashimg=1
+system_ext      /system_ext     erofs   ro                                  wait,logical,slotselect,flags=display="System_ext";backup=1;flashimg=1
+vendor          /vendor         erofs   ro                                  wait,logical,slotselect,flags=display="Vendor";backup=1;flashimg=1
+odm             /odm            erofs   ro                                  wait,logical,slotselect,flags=display="ODM";backup=1;flashimg=1
+product         /product        erofs   ro                                  wait,logical,slotselect,flags=display="Product";backup=1;flashimg=1
+vendor_dlkm     /vendor_dlkm     erofs   ro                                  wait,logical,slotselect,flags=display="Vendor_dlkm";backup=1;flashimg=1
+system_dlkm     /system_dlkm     erofs   ro                                  wait,logical,slotselect,flags=display="System_dlkm";backup=1;flashimg=1
 
 # Core partitions (exact flags from stock fstab.ums9230_latte)
 /dev/block/by-name/metadata     /metadata   f2fs    nodev,noatime,nosuid                                                                                                                            wait,formattable,check
 /dev/block/by-name/userdata     /data       f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,inline_xattr,inline_data,inlinecrypt,fsync_mode=nobarrier,atgc                      latemount,wait,quota,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,reservedsize=128M,checkpoint=fs,formattable
 /dev/block/by-name/cache        /cache      f2fs    noatime,nosuid,nodev,discard                                                                                                                    wait,check,formattable
 /dev/block/by-name/misc         /misc       emmc    defaults                                                                                                                                        defaults
+
+# Boot & Verified Boot partitions (Slot-aware)
+/dev/block/by-name/boot                 /boot               emmc    defaults    slotselect,flags=display="Boot";backup=1;flashimg=1
+/dev/block/by-name/init_boot            /init_boot          emmc    defaults    slotselect,flags=display="Init_boot";backup=1;flashimg=1
+/dev/block/by-name/vendor_boot          /vendor_boot        emmc    defaults    slotselect,flags=display="Vendor_boot";backup=1;flashimg=1
+/dev/block/by-name/dtbo                 /dtbo               emmc    defaults    slotselect,flags=display="DTBO";backup=1;flashimg=1
+/dev/block/by-name/vbmeta               /vbmeta             emmc    defaults    slotselect,flags=display="VBMeta";backup=1;flashimg=1
+/dev/block/by-name/vbmeta_system        /vbmeta_system      emmc    defaults    slotselect,flags=display="VBMeta_system";backup=1;flashimg=1
+/dev/block/by-name/vbmeta_system_ext    /vbmeta_system_ext  emmc    defaults    slotselect,flags=display="VBMeta_system_ext";backup=1;flashimg=1
+/dev/block/by-name/vbmeta_vendor        /vbmeta_vendor      emmc    defaults    slotselect,flags=display="VBMeta_vendor";backup=1;flashimg=1
+/dev/block/by-name/vbmeta_product       /vbmeta_product     emmc    defaults    slotselect,flags=display="VBMeta_product";backup=1;flashimg=1
+/dev/block/by-name/vbmeta_odm           /vbmeta_odm         emmc    defaults    slotselect,flags=display="VBMeta_odm";backup=1;flashimg=1
+
+# Persist (FRP/DRM state) & Unisoc Calibration/NVRAM partitions
+/dev/block/by-name/persist      /persist        ext4    noatime,nosuid,nodev    wait,flags=display="Persist";backup=1;wipeingui
+/dev/block/by-name/prodnv       /prodnv         ext4    noatime,nosuid,nodev    wait,flags=display="Prodnv";backup=1
+/dev/block/by-name/l_fixnv1     /l_fixnv1       emmc    defaults                flags=display="NV_Fix1";backup=1
+/dev/block/by-name/l_fixnv2     /l_fixnv2       emmc    defaults                flags=display="NV_Fix2";backup=1
+/dev/block/by-name/l_runtimenv1 /l_runtimenv1   emmc    defaults                flags=display="NV_Runtime1";backup=1
+/dev/block/by-name/l_runtimenv2 /l_runtimenv2   emmc    defaults                flags=display="NV_Runtime2";backup=1
+
+# External storage
+/devices/platform/soc/soc:ap-*/*.sdio/mmc_host/mmc1/mmc1:*/block/mmcblk1   /external_sd    vfat    defaults    flags=display="MicroSD";storage;wipeingui;removable
+/devices/platform/soc/soc:*/*.usb/musb-hdrc.*.auto/usb*                     /usb_otg        vfat    defaults    flags=display="USB-OTG";storage;wipeingui;removable
