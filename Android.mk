@@ -16,9 +16,10 @@ $(RE6054_OVERLAY_STAMP): $(wildcard $(RE6054_PREBUILT_A16_DIR)/*/*/*)
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/system/bin/* $$root/a16_crypto/bin/; \
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/system/lib64/* $$root/a16_crypto/lib64/; \
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/vendor/lib64/* $$root/a16_crypto/lib64/; \
-		for f in $(RE6054_PREBUILT_A16_DIR)/system/lib64/*.so $(RE6054_PREBUILT_A16_DIR)/vendor/lib64/*.so; do \
-			b=$$(basename "$$f"); [ ! -e "$$root/system/lib64/$$b" ] && cp -f "$$f" "$$root/system/lib64/$$b"; \
-		done; \
+		mkdir -p $$root/a16_crypto/dlopen_lib64; \
+		cp -rf $$root/a16_crypto/lib64/*.so $$root/a16_crypto/dlopen_lib64/; \
+		python3 -c 'import glob,os; r={b"libc++.so\0":b"liba6+.so\0",b"liblog.so\0":b"liba6l.so\0",b"libbase.so\0":b"liba16b.so\0",b"libcutils.so\0":b"liba16cut.so\0",b"libutils.so\0":b"liba16ut.so\0",b"libbinder.so\0":b"liba16bin.so\0",b"libbinder_ndk.so\0":b"liba16bdr_ndk.so\0"}; [open(p,"wb").write(__import__("functools").reduce(lambda d,kv:d.replace(*kv),r.items(),open(p,"rb").read())) for p in glob.glob("'$$root'/a16_crypto/dlopen_lib64/*.so")]; [os.rename("'$$root'/a16_crypto/dlopen_lib64/"+k[:-1].decode(),"'$$root'/a16_crypto/dlopen_lib64/"+v[:-1].decode()) for k,v in r.items() if os.path.exists("'$$root'/a16_crypto/dlopen_lib64/"+k[:-1].decode())]' ; \
+		chmod 0755 $$root/a16_crypto/dlopen_lib64/*; \
 		chmod 0755 $$root/a16_crypto/bin/* $$root/a16_crypto/lib64/*; \
 	done
 	@touch $@
