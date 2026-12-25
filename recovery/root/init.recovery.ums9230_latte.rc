@@ -170,5 +170,5 @@ service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
 
 service recovery /system/bin/recovery
     socket recovery stream 422 system system
-    setenv LD_LIBRARY_PATH /system/lib64:/a16_crypto/dlopen_lib64
+    setenv LD_LIBRARY_PATH /system/lib64
     seclabel u:r:recovery:s0
