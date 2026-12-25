@@ -16,6 +16,9 @@ $(RE6054_OVERLAY_STAMP): $(wildcard $(RE6054_PREBUILT_A16_DIR)/*/*/*)
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/system/bin/* $$root/a16_crypto/bin/; \
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/system/lib64/* $$root/a16_crypto/lib64/; \
 		cp -rf $(RE6054_PREBUILT_A16_DIR)/vendor/lib64/* $$root/a16_crypto/lib64/; \
+		for f in $(RE6054_PREBUILT_A16_DIR)/system/lib64/*.so $(RE6054_PREBUILT_A16_DIR)/vendor/lib64/*.so; do \
+			b=$$(basename "$$f"); [ ! -e "$$root/system/lib64/$$b" ] && cp -f "$$f" "$$root/system/lib64/$$b"; \
+		done; \
 		chmod 0755 $$root/a16_crypto/bin/* $$root/a16_crypto/lib64/*; \
 	done
 	@touch $@
