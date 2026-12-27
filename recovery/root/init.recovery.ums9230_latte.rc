@@ -8,6 +8,7 @@ on early-init
     chmod 0755 /a16_crypto/bin/keystore2
     mkdir /system/bin/bootstrap 0755 root root
     symlink /system/bin/linker64 /system/bin/bootstrap/linker64
+    symlink /system/bin/toybox /system/bin/blkid
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_codename 16
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_preview_display 16
@@ -78,9 +79,9 @@ on boot
 
 on property:sys.usb.configfs=1 && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=1 && property:sys.usb.config=mtp,adb
     write /config/usb_gadget/g1/UDC "none"
-    write /config/usb_gadget/g1/os_desc/use 1
-    write /config/usb_gadget/g1/idVendor 0x18D1
-    write /config/usb_gadget/g1/idProduct 0x4EE2
+    write /config/usb_gadget/g1/os_desc/use 0
+    write /config/usb_gadget/g1/idVendor 0x22d9
+    write /config/usb_gadget/g1/idProduct 0x2765
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_adb"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2

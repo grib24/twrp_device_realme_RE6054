@@ -1,11 +1,11 @@
 # Logical partitions (Super) - Backup & Install Image
-/system_image       emmc    /dev/block/bootdevice/by-name/system        flags=display="System Image";logical;backup=1;flashimg=1
-/system_ext_image   emmc    /dev/block/bootdevice/by-name/system_ext    flags=display="System_ext Image";logical;backup=1;flashimg=1
-/vendor_image       emmc    /dev/block/bootdevice/by-name/vendor        flags=display="Vendor Image";logical;backup=1;flashimg=1
-/product_image      emmc    /dev/block/bootdevice/by-name/product       flags=display="Product Image";logical;backup=1;flashimg=1
-/odm_image          emmc    /dev/block/bootdevice/by-name/odm           flags=display="ODM Image";logical;backup=1;flashimg=1
-/vendor_dlkm_image  emmc    /dev/block/bootdevice/by-name/vendor_dlkm   flags=display="Vendor_dlkm Image";logical;backup=1;flashimg=1
-/system_dlkm_image  emmc    /dev/block/bootdevice/by-name/system_dlkm   flags=display="System_dlkm Image";logical;backup=1;flashimg=1
+/system_image       emmc    /dev/block/mapper/system            flags=display="System Image";slotselect;backup=1;flashimg=1
+/system_ext_image   emmc    /dev/block/mapper/system_ext        flags=display="System_ext Image";slotselect;backup=1;flashimg=1
+/vendor_image       emmc    /dev/block/mapper/vendor            flags=display="Vendor Image";slotselect;backup=1;flashimg=1
+/product_image      emmc    /dev/block/mapper/product           flags=display="Product Image";slotselect;backup=1;flashimg=1
+/odm_image          emmc    /dev/block/mapper/odm               flags=display="ODM Image";slotselect;backup=1;flashimg=1
+/vendor_dlkm_image  emmc    /dev/block/mapper/vendor_dlkm       flags=display="Vendor_dlkm Image";slotselect;backup=1;flashimg=1
+/system_dlkm_image  emmc    /dev/block/mapper/system_dlkm       flags=display="System_dlkm Image";slotselect;backup=1;flashimg=1
 
 # Physical boot & modem partitions
 /boot               emmc    /dev/block/by-name/boot               flags=display="Boot";slotselect;backup=1;flashimg=1
