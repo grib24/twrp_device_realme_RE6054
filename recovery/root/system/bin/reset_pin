@@ -1,0 +1,7 @@
+#!/system/bin/sh
+if [ -d /data/system ]; then
+    rm -f /data/system/locksettings.db* /data/system/gatekeeper.*.key /data/system/password.key /data/system/gesture.key
+    echo "Lockscreen credentials cleared. Reboot to system."
+else
+    echo "/data/system not found (decrypt /data first)."
+fi

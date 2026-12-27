@@ -176,3 +176,10 @@ TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone2/temp"
 # Use ConfigFS USB instead of legacy android_usb
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_MTP_DEVICE := /dev/usb-ffs/mtp/ep0
+
+# Universal device assert for Realme C61 / Note 60 / Note 60x (ums9230_latte)
+TARGET_OTA_ASSERT_DEVICE := RE6054,RE6052,RE6058,RE6059,RE605C,RMX3930,RMX3933,RMX3938,RMX3939
+
+# Extra recovery tools (dynamic partitions & NTFS OTG support)
+TW_INCLUDE_LPTOOLS := true
+TW_INCLUDE_NTFS_3G := true
