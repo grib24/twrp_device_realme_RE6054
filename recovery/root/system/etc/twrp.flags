@@ -23,6 +23,9 @@
 /vbmeta_system_ext  emmc    /dev/block/by-name/vbmeta_system_ext  flags=display="VBMeta System Ext";slotselect;backup=1;flashimg=1
 /avbmeta_rs         emmc    /dev/block/by-name/avbmeta_rs         flags=display="AVBMeta RS";slotselect;backup=1;flashimg=1
 
+# Preload partition (1.8 GB)
+/my_preload_image   emmc    /dev/block/by-name/my_preload         flags=display="My Preload";backup=1;flashimg=1
+
 # Persist (FRP/DRM state) & Unisoc Calibration/NV (IMEI / EFS backup)
 /persist            emmc    /dev/block/by-name/persist            flags=display="Persist";backup=1;wipeingui
 /prodnv             emmc    /dev/block/by-name/prodnv             flags=display="ProdNV";backup=1
