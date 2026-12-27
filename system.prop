@@ -12,3 +12,6 @@ ro.recovery.usb.vid=18D1
 ro.recovery.usb.adb.pid=4EE7
 ro.recovery.usb.mtp.pid=4EE2
 ro.recovery.usb.fastboot.pid=4EE0
+
+sys.usb.configfs=1
+sys.usb.controller=musb-hdrc.1.auto
