@@ -78,7 +78,6 @@ on boot
     start adbd
 
 on property:sys.usb.configfs=1 && property:sys.usb.config=mtp,adb
-    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/os_desc/use 0
     write /config/usb_gadget/g1/idVendor 0x22d9
     write /config/usb_gadget/g1/idProduct 0x2765
@@ -88,9 +87,12 @@ on property:sys.usb.configfs=1 && property:sys.usb.config=mtp,adb
     rm /config/usb_gadget/g1/configs/b.1/f3
     symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+    start adbd
+
+on property:sys.usb.configfs=1 && property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb
+    exec_background u:r:recovery:s0 -- /system/bin/sh -c "sleep 1; echo musb-hdrc.1.auto > /config/usb_gadget/g1/UDC"
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
-    start adbd
 
 
 on property:twrp.boot=1
