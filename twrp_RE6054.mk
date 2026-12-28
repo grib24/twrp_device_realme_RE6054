@@ -8,7 +8,7 @@ $(call inherit-product, device/realme/RE6054/device.mk)
 PRODUCT_DEVICE := RE6054
 PRODUCT_NAME := twrp_RE6054
 PRODUCT_BRAND := realme
-PRODUCT_MODEL := ussi_arm64_full
+PRODUCT_MODEL := Realme C61
 PRODUCT_MANUFACTURER := realme
 PRODUCT_RELEASE_NAME := RE6054
 
