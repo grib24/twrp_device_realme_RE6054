@@ -10,6 +10,8 @@ on early-init
     symlink /system/bin/linker64 /system/bin/bootstrap/linker64
     symlink /system/bin/toybox /system/bin/blkid
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.serialno ${ro.boot.serialno}
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.manufacturer Realme
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.model "Realme C61"
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_codename 16
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_preview_display 16

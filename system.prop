@@ -15,3 +15,8 @@ ro.recovery.usb.fastboot.pid=4EE0
 
 sys.usb.configfs=1
 sys.usb.controller=musb-hdrc.1.auto
+
+ro.product.manufacturer=Realme
+ro.product.model=Realme C61
+ro.product.system.model=Realme C61
+ro.product.vendor.model=Realme C61
