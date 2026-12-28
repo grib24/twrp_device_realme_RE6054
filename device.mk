@@ -31,9 +31,6 @@ PRODUCT_PACKAGES += \
     snapuserd \
     android.hardware.fastboot@1.0-impl-mock \
     android.hardware.fastboot@1.0-impl-mock.recovery \
-    android.hardware.health-service.example_recovery \
-    android.hardware.health@2.0-service \
-    android.hardware.health@2.1-impl-2.1 \
     fastbootd \
     hwservicemanager
 
