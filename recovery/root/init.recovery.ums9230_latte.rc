@@ -9,7 +9,6 @@ on early-init
     mkdir /system/bin/bootstrap 0755 root root
     symlink /system/bin/linker64 /system/bin/bootstrap/linker64
     symlink /system/bin/toybox /system/bin/blkid
-    exec u:r:recovery:s0 -- /system/bin/resetprop ro.serialno ${ro.boot.serialno}
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.manufacturer Realme
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.model "Realme C61"
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
@@ -19,6 +18,7 @@ on early-init
     exec u:r:recovery:s0 -- /system/bin/resetprop ro.vendor.build.security_patch 2026-11-01
 
 on init
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.serialno ${ro.boot.serialno}
     write /sys/fs/selinux/enforce 0
     setprop keymaster_ver 5
     setprop ro.vendor.tee.gpapi.support true
