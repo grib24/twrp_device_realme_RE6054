@@ -70,6 +70,7 @@ on property:twrp.decrypt.done=true
 
 
 on boot
+    start vendor.health-default
     setprop sys.usb.configfs 1
     setprop sys.usb.controller musb-hdrc.1.auto
     mkdir /system/etc/additional.fstab 0000 root root
