@@ -29,8 +29,8 @@
 # Persist (FRP/DRM state) & Unisoc Calibration/NV (IMEI / EFS backup)
 /persist            emmc    /dev/block/by-name/persist            flags=display="Persist";backup=1;wipeingui
 /prodnv             emmc    /dev/block/by-name/prodnv             flags=display="ProdNV";backup=1
-/l_fixnv1           emmc    /dev/block/by-name/l_fixnv1           flags=display="FixNV1";backup=1
-/l_fixnv2           emmc    /dev/block/by-name/l_fixnv2           flags=display="FixNV2";backup=1
+/l_fixnv1           emmc    /dev/block/by-name/l_fixnv1           flags=display="FixNV1";slotselect;backup=1
+/l_fixnv2           emmc    /dev/block/by-name/l_fixnv2           flags=display="FixNV2";slotselect;backup=1
 /l_runtimenv1       emmc    /dev/block/by-name/l_runtimenv1       flags=display="RuntimeNV1";backup=1
 /l_runtimenv2       emmc    /dev/block/by-name/l_runtimenv2       flags=display="RuntimeNV2";backup=1
 /calinv             emmc    /dev/block/by-name/calinv             flags=display="CaliNV";backup=1
