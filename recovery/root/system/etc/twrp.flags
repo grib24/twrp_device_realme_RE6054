@@ -1,40 +1,91 @@
-# Logical partitions (Super) - Backup & Install Image
+# ==============================================================================
+# 1. Logical Partitions (Super / Dynamic Partitions) - Backup & Install Image
+# ==============================================================================
 /system_image       emmc    /dev/block/mapper/system            flags=display="System";slotselect;backup=1;flashimg=1
 /system_ext_image   emmc    /dev/block/mapper/system_ext        flags=display="System_ext";slotselect;backup=1;flashimg=1
 /vendor_image       emmc    /dev/block/mapper/vendor            flags=display="Vendor";slotselect;backup=1;flashimg=1
 /product_image      emmc    /dev/block/mapper/product           flags=display="Product";slotselect;backup=1;flashimg=1
 /odm_image          emmc    /dev/block/mapper/odm               flags=display="ODM";slotselect;backup=1;flashimg=1
-/vendor_dlkm_image  emmc    /dev/block/mapper/vendor_dlkm       flags=display="Vendor_dlkm";slotselect;backup=1;flashimg=1
-/system_dlkm_image  emmc    /dev/block/mapper/system_dlkm       flags=display="System_dlkm";slotselect;backup=1;flashimg=1
+#/vendor_dlkm_image  emmc    /dev/block/mapper/vendor_dlkm       flags=display="Vendor_dlkm";slotselect;backup=1;flashimg=1
+#/system_dlkm_image  emmc    /dev/block/mapper/system_dlkm       flags=display="System_dlkm";slotselect;backup=1;flashimg=1
 
-# Physical boot & modem partitions
+# ==============================================================================
+# 2. Boot, Kernel & Radio/Modem Partitions (Active in Backup & Install Image)
+# ==============================================================================
 /boot               emmc    /dev/block/by-name/boot               flags=display="Boot";slotselect;backup=1;flashimg=1
 /init_boot          emmc    /dev/block/by-name/init_boot          flags=display="Init Boot";slotselect;backup=1;flashimg=1
 /vendor_boot        emmc    /dev/block/by-name/vendor_boot        flags=display="Vendor Boot";slotselect;backup=1;flashimg=1
 /dtbo               emmc    /dev/block/by-name/dtbo               flags=display="DTBO";slotselect;backup=1;flashimg=1
+/dtb                emmc    /dev/block/by-name/dtb                flags=display="DTB";slotselect;backup=1;flashimg=1
 /l_modem            emmc    /dev/block/by-name/l_modem            flags=display="Modem";slotselect;backup=1;flashimg=1
 
-# VBMeta partitions
+# ==============================================================================
+# 3. Android Verified Boot (VBMeta) Partitions (Active in Backup & Install Image)
+# ==============================================================================
 /vbmeta             emmc    /dev/block/by-name/vbmeta             flags=display="VBMeta";slotselect;backup=1;flashimg=1
-/vbmeta_system      emmc    /dev/block/by-name/vbmeta_system      flags=display="VBMeta System";slotselect;backup=1;flashimg=1
-/vbmeta_vendor      emmc    /dev/block/by-name/vbmeta_vendor      flags=display="VBMeta Vendor";slotselect;backup=1;flashimg=1
-/vbmeta_product     emmc    /dev/block/by-name/vbmeta_product     flags=display="VBMeta Product";slotselect;backup=1;flashimg=1
-/vbmeta_odm         emmc    /dev/block/by-name/vbmeta_odm         flags=display="VBMeta ODM";slotselect;backup=1;flashimg=1
-/vbmeta_system_ext  emmc    /dev/block/by-name/vbmeta_system_ext  flags=display="VBMeta System Ext";slotselect;backup=1;flashimg=1
-/avbmeta_rs         emmc    /dev/block/by-name/avbmeta_rs         flags=display="AVBMeta RS";slotselect;backup=1;flashimg=1
+#/vbmeta_system      emmc    /dev/block/by-name/vbmeta_system      flags=display="VBMeta System";slotselect;backup=1;flashimg=1
+#/vbmeta_vendor      emmc    /dev/block/by-name/vbmeta_vendor      flags=display="VBMeta Vendor";slotselect;backup=1;flashimg=1
+#/vbmeta_product     emmc    /dev/block/by-name/vbmeta_product     flags=display="VBMeta Product";slotselect;backup=1;flashimg=1
+#/vbmeta_odm         emmc    /dev/block/by-name/vbmeta_odm         flags=display="VBMeta ODM";slotselect;backup=1;flashimg=1
+#/vbmeta_system_ext  emmc    /dev/block/by-name/vbmeta_system_ext  flags=display="VBMeta System Ext";slotselect;backup=1;flashimg=1
+#/avbmeta_rs         emmc    /dev/block/by-name/avbmeta_rs         flags=display="AVBMeta RS";slotselect;backup=1;flashimg=1
 
-# Preload partition (1.8 GB)
+# ==============================================================================
+# 4. OEM Preload Partition (1800 MB)
+# ==============================================================================
 /my_preload_image   emmc    /dev/block/by-name/my_preload         flags=display="My Preload";backup=1;flashimg=1
 
-# Persist (FRP/DRM state) & Unisoc Calibration/NV (IMEI / EFS backup)
+# ==============================================================================
+# 5. Persist (FRP/DRM) & Unisoc Calibration / NV (IMEI & EFS Backup)
+# ==============================================================================
 /persist            emmc    /dev/block/by-name/persist            flags=display="Persist";backup=1;wipeingui
 /prodnv             emmc    /dev/block/by-name/prodnv             flags=display="ProdNV";backup=1
 /l_fixnv1           emmc    /dev/block/by-name/l_fixnv1           flags=display="FixNV1";slotselect;backup=1
 /l_fixnv2           emmc    /dev/block/by-name/l_fixnv2           flags=display="FixNV2";slotselect;backup=1
+/l_deltanv          emmc    /dev/block/by-name/l_deltanv          flags=display="DeltaNV";slotselect;backup=1
 /l_runtimenv1       emmc    /dev/block/by-name/l_runtimenv1       flags=display="RuntimeNV1";backup=1
 /l_runtimenv2       emmc    /dev/block/by-name/l_runtimenv2       flags=display="RuntimeNV2";backup=1
 /calinv             emmc    /dev/block/by-name/calinv             flags=display="CaliNV";backup=1
 
-# Removable storage
+# ==============================================================================
+# 6. Removable Storage
+# ==============================================================================
 /external_sd        auto    /dev/block/mmcblk1p1    /dev/block/mmcblk1      flags=display="MicroSD";storage;wipeingui;removable
 /usb_otg            auto    /dev/block/sda1         /dev/block/sda          flags=display="USB-OTG";storage;wipeingui;removable
+
+# ==============================================================================
+# 7. Commented
+# ==============================================================================
+# --- Modem DSP & Firmware ---
+#/l_gdsp             emmc    /dev/block/by-name/l_gdsp             flags=display="GDSP";slotselect;backup=1
+#/l_ldsp             emmc    /dev/block/by-name/l_ldsp             flags=display="LDSP";slotselect;backup=1
+#/l_agdsp            emmc    /dev/block/by-name/l_agdsp            flags=display="AGDSP";slotselect;backup=1
+#/pm_sys             emmc    /dev/block/by-name/pm_sys             flags=display="PM Sys";slotselect;backup=1
+#/teecfg             emmc    /dev/block/by-name/teecfg             flags=display="TEE Config";slotselect;backup=1
+
+# --- Bootloaders & TrustZone (DANGEROUS: Do not wipe or flash carelessly!) ---
+#/splloader          emmc    /dev/block/mmcblk0boot0               flags=display="SPL Loader (boot0)";backup=1
+#/splloader_bak      emmc    /dev/block/mmcblk0boot1               flags=display="SPL Loader Backup (boot1)";backup=1
+#/uboot              emmc    /dev/block/by-name/uboot              flags=display="U-Boot";slotselect;backup=1
+#/trustos            emmc    /dev/block/by-name/trustos            flags=display="TrustOS";slotselect;backup=1
+#/sml                emmc    /dev/block/by-name/sml                flags=display="SML";slotselect;backup=1
+#/hypervsior         emmc    /dev/block/by-name/hypervsior         flags=display="Hypervisor";slotselect;backup=1
+
+# --- Boot Logos ---
+#/logo               emmc    /dev/block/by-name/logo               flags=display="Boot Logo";backup=1;flashimg=1
+#/fbootlogo          emmc    /dev/block/by-name/fbootlogo          flags=display="Fastboot Logo";backup=1;flashimg=1
+
+# --- Realme / Oppo / Oplus Reserve & Device Identity ---
+#/ocdt               emmc    /dev/block/by-name/ocdt               flags=display="OCDT";slotselect;backup=1
+#/opporeserve        emmc    /dev/block/by-name/opporeserve        flags=display="OppoReserve";backup=1
+#/oplusreserve1      emmc    /dev/block/by-name/oplusreserve1      flags=display="OplusReserve1";backup=1
+#/oplusreserve3      emmc    /dev/block/by-name/oplusreserve3      flags=display="OplusReserve3";backup=1
+#/oplusreserve5      emmc    /dev/block/by-name/oplusreserve5      flags=display="OplusReserve5";backup=1
+#/common_rs1         emmc    /dev/block/by-name/common_rs1         flags=display="Common RS1";slotselect;backup=1
+#/common_rs2         emmc    /dev/block/by-name/common_rs2         flags=display="Common RS2";slotselect;backup=1
+
+# --- Misc, Logs & Raw Super ---
+#/miscdata           emmc    /dev/block/by-name/miscdata           flags=display="MiscData";backup=1
+#/blackbox           emmc    /dev/block/by-name/blackbox           flags=display="Blackbox";backup=1
+#/uboot_log          emmc    /dev/block/by-name/uboot_log          flags=display="U-Boot Log";backup=1
+#/sysdumpdb          emmc    /dev/block/by-name/sysdumpdb          flags=display="SysDumpDB";backup=1
