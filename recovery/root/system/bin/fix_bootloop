@@ -1,0 +1,9 @@
+#!/system/bin/sh
+if [ -d /data/adb/modules ]; then
+    for m in /data/adb/modules/*; do
+        [ -d "$m" ] && touch "$m/disable" && echo "Disabled: $(basename "$m")"
+    done
+    echo "All Magisk/KernelSU modules disabled."
+else
+    echo "No /data/adb/modules directory found (is /data decrypted?)."
+fi

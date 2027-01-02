@@ -1,0 +1,198 @@
+import /init.recovery.common.rc
+
+on early-init
+    write /sys/fs/selinux/enforce 0
+    chmod 0755 /a16_crypto
+    chmod 0755 /a16_crypto/bin
+    chmod 0755 /a16_crypto/bin/servicemanager
+    chmod 0755 /a16_crypto/bin/keystore2
+    mkdir /system/bin/bootstrap 0755 root root
+    symlink /system/bin/linker64 /system/bin/bootstrap/linker64
+    symlink /system/bin/toybox /system/bin/blkid
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.manufacturer Realme
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.product.model "Realme ums9230_latte"
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release 16
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_codename 16
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.build.version.release_or_preview_display 16
+
+on init
+    exec u:r:recovery:s0 -- /system/bin/resetprop ro.serialno ${ro.boot.serialno}
+    write /sys/fs/selinux/enforce 0
+    setprop keymaster_ver 5
+    setprop ro.vendor.tee.gpapi.support true
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller musb-hdrc.1.auto
+    write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
+    write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
+    symlink /config/usb_gadget/g1/configs/b.1 /config/usb_gadget/g1/os_desc/b.1
+
+on fs
+    wait /dev/block/by-name/metadata
+    mount f2fs /dev/block/by-name/metadata /metadata nodev,noatime,nosuid
+    mkdir /metadata/vold/metadata_encryption/default 0700 root root
+    symlink /metadata/vold/metadata_encryption/key /metadata/vold/metadata_encryption/default/key
+    start boot-hal-1-2
+    exec u:r:recovery:s0 -- /system/bin/sh /system/bin/sync_spl.sh
+    mkdir /dev/usb-ffs/mtp 0770 shell shell
+    mount functionfs mtp /dev/usb-ffs/mtp uid=2000,gid=2000
+
+on post-fs
+    stop servicemanager
+    stop keystore2
+    mount none /a16_crypto/lib64/libvintf.so /system/lib64/libvintf.so bind
+    start a16.servicemanager
+    start hwservicemanager
+    start health-hal-2-1
+    start vendor.tsupplicant
+    start vendor.tee_rpc
+
+on post-fs-data
+    mkdir /tmp/misc 01771 root root
+    mkdir /tmp/misc/keystore 0700 root root
+    copy /data/misc/keystore/persistent.sqlite /tmp/misc/keystore/persistent.sqlite
+    mkdir /data/vendor 0751 root root
+    mkdir /data/vendor/sprd_ss 0770 system system
+    mkdir /data/vendor/sprd_tee_ss 0770 system system
+    start vendor.rpmbproxy
+    start vendor.nsproxy
+    start vendor.teensproxy
+    start vendor.sprd.hardware.trusty-service
+    start vendor.keymint-unisoc-2.0
+    start vendor.gatekeeper-1-0
+    start a16.keystore2
+    setprop crypto.ready 1
+
+on property:twrp.decrypt.done=true
+    stop vendor.sprd.hardware.trusty-service
+    stop vendor.keymint-unisoc-2.0
+    stop vendor.gatekeeper-1-0
+    exec_background u:r:recovery:s0 -- /system/bin/sh -c "sleep 1; twrp set tw_mtp_enabled 0"
+
+
+on boot
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller musb-hdrc.1.auto
+    mkdir /system/etc/additional.fstab 0000 root root
+    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.boot.serialno}
+    write /config/usb_gadget/g1/strings/0x409/manufacturer "Realme"
+    write /config/usb_gadget/g1/strings/0x409/product "Realme ums9230_latte"
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+    start adbd
+
+on property:sys.usb.configfs=1 && property:sys.usb.config=mtp,adb
+    write /config/usb_gadget/g1/os_desc/use 0
+    write /config/usb_gadget/g1/idVendor 0x22d9
+    write /config/usb_gadget/g1/idProduct 0x2765
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_adb"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
+    symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f1
+    symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+    start adbd
+
+on property:sys.usb.configfs=1 && property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb
+    exec_background u:r:recovery:s0 -- /system/bin/sh -c "sleep 1; echo musb-hdrc.1.auto > /config/usb_gadget/g1/UDC"
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
+
+
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
+    write /config/usb_gadget/g1/idVendor 0x18d1
+
+on property:twrp.boot=1 && property:sys.usb.config!=fastboot
+    setprop sys.usb.configfs 1
+    setprop sys.usb.config adb
+    start adbd
+
+service a16.servicemanager /a16_crypto/bin/servicemanager
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service a16.keystore2 /a16_crypto/bin/keystore2 /tmp/misc/keystore
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /a16_crypto/lib64:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.tsupplicant /vendor/bin/tsupplicant odm/firmware odm/firmware/fingerprint vendor/firmware
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.tee_rpc /vendor/bin/tee_rpc
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.rpmbproxy /vendor/bin/sprdstorageproxyd -f rpmb -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_ss
+    setenv LD_PRELOAD /system/lib64/libbase.so
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.nsproxy /vendor/bin/sprdstorageproxyd -f ns -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_ss
+    setenv LD_PRELOAD /system/lib64/libbase.so
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.teensproxy /vendor/bin/sprdstorageproxyd -f teens -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_tee_ss
+    setenv LD_PRELOAD /system/lib64/libbase.so
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.sprd.hardware.trusty-service /vendor/bin/hw/vendor.sprd.hardware.trusty-service
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.keymint-unisoc-2.0 /vendor/bin/hw/android.hardware.security.keymint@2.0-unisoc.service.trusty
+    user root
+    group root system drmrpc
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.trusty
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service boot-hal-1-2 /vendor/bin/hw/vendor.sprd.hardware.boot@1.2-service
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor_libs:/a16_crypto/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service recovery /system/bin/recovery
+    socket recovery stream 422 system system
+    setenv LD_LIBRARY_PATH /system/lib64
+    seclabel u:r:recovery:s0

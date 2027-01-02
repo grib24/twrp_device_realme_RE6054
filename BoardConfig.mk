@@ -1,0 +1,191 @@
+#
+# Copyright (C) 2026 The Android Open Source Project
+# Copyright (C) 2026 SebaUbuntu's TWRP device tree generator
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+DEVICE_PATH := device/realme/RE6054
+
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# Architecture
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 := 
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a75
+
+TARGET_CPU_SMP := true
+ENABLE_CPUSETS := true
+ENABLE_SCHEDBOOST := true
+DEXPREOPT_GENERATE_APEX_IMAGE := true
+
+# Bootloader and Unisoc platform
+TARGET_BOOTLOADER_BOARD_NAME := ums9230_latte
+TARGET_NO_BOOTLOADER := true
+TARGET_BOARD_PLATFORM := ums9230
+BOARD_USES_SPRD_HARDWARE := true
+
+TARGET_SCREEN_DENSITY := 320
+
+# Kernel / vendor_boot v4
+TARGET_NO_KERNEL := true
+BOARD_USES_GENERIC_KERNEL_IMAGE := true
+TARGET_KERNEL_ARCH := arm64
+# BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_SECOND_OFFSET := 0x00000000
+BOARD_RAMDISK_OFFSET := 0x05400000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
+BOARD_DTB_OFFSET := 0x01f00000
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 androidboot.selinux=permissive
+
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
+
+BOARD_BOOTCONFIG += \
+    androidboot.hardware=ums9230_latte
+
+BOARD_RAMDISK_USE_LZ4 := true
+BOARD_VENDOR_RAMDISK_USE_LZ4 := true
+
+TARGET_NO_RECOVERY := true
+BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+
+# Partitions
+BOARD_FLASH_BLOCK_SIZE := 262144
+BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 104857600
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
+BOARD_HAS_LARGE_FILESYSTEM := true
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USERIMAGES_USE_EROFS := true
+TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
+TARGET_COPY_OUT_ODM := odm
+TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
+TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
+
+AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS += \
+    vendor_boot \
+    vendor \
+    vbmeta \
+    odm \
+    system \
+    boot \
+    vbmeta_system \
+    product \
+    vbmeta_vendor \
+    dtbo \
+    vendor_dlkm \
+    system_ext \
+    system_dlkm
+
+BOARD_USES_METADATA_PARTITION := true
+
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := erofs
+
+# Recovery and verified boot
+TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+BOARD_AVB_ENABLE := true
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX := 0
+BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION := 0
+
+# Platform version
+# Anti-rollback override
+PLATFORM_VERSION := 99.87.36
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_SECURITY_PATCH := 2099-12-31
+VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
+# TWRP configuration
+TWRP_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_LIBRESETPROP := true
+TW_THEME := portrait_hdpi
+TW_EXTRA_LANGUAGES := true
+TW_DEFAULT_LANGUAGE := ru
+TW_USE_TOOLBOX := true
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_SUPPORT_SC27XX_INPUT_HAPTICS := true
+TW_NO_FLASH_CURRENT_TWRP := true
+TW_DEVICE_VERSION := ums9230_latte-ditr79
+TW_INTERNAL_STORAGE_PATH := /data/media/0
+TW_NO_SCREEN_BLANK := true
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
+TW_MAX_BRIGHTNESS := 4095
+TW_USE_DRM_GRAPHICS := true
+
+# Prebuilt DTB for vendor_boot v4
+
+# Enable DRM graphics with legacy modeset for sprd-drm
+
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.keystore2-V4-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.keymint-V3-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.rkp-V3-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.system.suspend-V1-ndk.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.security.aaid_aidl-cpp.so \
+    $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.confirmationui-V1-ndk.so
+
+RECOVERY_BINARY_SOURCE_FILES += \
+    $(TARGET_OUT_SYSTEM_EXT_EXECUTABLES)/hwservicemanager
+
+# Dynamic Partitions (exact values from super.img lpdump)
+BOARD_SUPER_PARTITION_SIZE := 7969177600
+BOARD_SUPER_PARTITION_GROUPS := group_unisoc
+BOARD_GROUP_UNISOC_SIZE := 7964983296
+BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext vendor product odm vendor_dlkm system_dlkm
+
+# FBE v2 & Metadata Crypto flags
+TW_USE_FSCRYPT_POLICY := 2
+TW_PREPARE_DATA_MEDIA_EARLY := true
+TW_NO_EXFAT_FUSE := true
+TW_SKIP_ADDITIONAL_FSTAB := true
+TW_EXCLUDE_APEX := true
+
+# Notch / cutout status bar offset
+TW_Y_OFFSET := 40
+TW_H_OFFSET := -40
+TW_BATTERY_SYSFS_PATH := "/sys/class/power_supply/battery"
+TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone2/temp"
+
+# Use ConfigFS USB instead of legacy android_usb
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_MTP_DEVICE := /dev/usb-ffs/mtp/ep0
+
+# Universal device assert for Realme C61 / Note 60 / Note 60x (ums9230_latte)
+TARGET_OTA_ASSERT_DEVICE := RE6054,RE6052,RE6058,RE6059,RE605C,RMX3930,RMX3933,RMX3938,RMX3939
+
+# Extra recovery tools (dynamic partitions & NTFS OTG support)
+TW_INCLUDE_LPTOOLS := true
+TW_INCLUDE_NTFS_3G := true
+TW_MTP_ENABLED_BY_DEFAULT := false
+TW_INCLUDE_FASTBOOTD := true
+TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
